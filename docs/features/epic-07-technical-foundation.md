@@ -96,9 +96,13 @@ Technical choices in this epic are provisional where they depend on prototype ev
 - **Complexity:** Medium
 - **Acceptance Criteria:**
   - [ ] The repository contains a documented way to build the application locally.
-  - [ ] Automated tests can be run through a documented command or Xcode scheme.
-  - [ ] Core reading and persistence logic has an automated test target.
-  - [ ] Platform-dependent behaviour that cannot be reliably automated is listed in a manual validation checklist.
+  - [ ] Automated tests can be run through a verified command or Xcode scheme documented in the repository.
+  - [ ] Core reading logic and persistence behaviour have automated test targets covering normal operation, boundaries and failure paths.
+  - [ ] Tests can control time and isolate persistence so core tests do not depend on real-time sleeps or the user's actual data.
+  - [ ] Shortcut command mapping and display-placement calculations can be tested independently of live system registration and display discovery.
+  - [ ] Critical UI controls expose stable accessibility identifiers suitable for UI automation.
+  - [ ] Platform-dependent behaviour that cannot be reliably automated is listed in the manual system-validation checklist in [TESTING.md](../TESTING.md).
+  - [ ] The proposed CI workflow builds the application and runs required automated tests on a supported macOS runner.
   - [ ] Build configuration does not contain signing secrets or credentials.
   - [ ] The intended signing and notarisation approach is documented before public distribution.
   - [ ] A clean checkout can be built by following the repository instructions on a supported Mac.
