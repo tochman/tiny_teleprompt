@@ -8,6 +8,7 @@ The central idea is a compact, discreet reading widget positioned flush against 
 
 - [Feature and epic overview](docs/FEATURES.md)
 - [Technical architecture](docs/ARCHITECTURE.md)
+- [Testing strategy](docs/TESTING.md)
 - [EPIC-01: Teleprompter widget](docs/features/epic-01-teleprompter-widget.md)
 - [EPIC-02: Script management](docs/features/epic-02-script-management.md)
 - [EPIC-03: Reading and scrolling](docs/features/epic-03-reading-and-scrolling.md)
