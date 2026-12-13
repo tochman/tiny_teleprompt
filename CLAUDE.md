@@ -227,9 +227,40 @@ SpecKit project scaffolding before relying on the workflow.
 
 ### Spec organisation and relationship to epics
 
-- Store feature specifications under `specs/NNN-short-feature-name/`, using the next
-  available sequential three-digit number.
-- A feature directory normally contains `spec.md`, `plan.md`, `research.md`,
+**The unit of specification is a feature, not an epic. Create one SpecKit specification
+for each substantial, coherent feature. Do not create one large specification for an
+entire epic merely because its stories share an epic number. An epic is a product-area
+container and may contain several independently specified features.**
+
+Apply these boundaries consistently:
+
+- A feature spec normally covers one user story when that story represents a coherent,
+  independently understandable capability.
+- A single spec MAY cover a small group of closely related stories when they contribute
+  to the same user outcome, share the same design and dependencies, and can sensibly be
+  planned and implemented together. List every covered story ID in the spec and link the
+  spec from each relevant story.
+- Create separate specs when stories can be delivered independently, have different user
+  outcomes, introduce materially different technical risks, or require separate planning
+  and verification.
+- Do not create a spec for every minor task or acceptance-criteria adjustment. Small
+  implementation tasks belong in the relevant feature's `tasks.md`; routine corrections
+  and documentation-only changes may follow the exceptions below.
+- Before creating a spec, identify its parent epic, the exact story ID or IDs it covers,
+  its user outcome and its scope boundaries. Check `specs/` for an existing spec covering
+  that scope to avoid duplicates or overlapping specifications.
+- Each spec MUST state its related epic and story IDs near the top. Each covered story
+  MUST link back to its spec. Keep the epic/story files as the canonical product backlog;
+  SpecKit files are the detailed feature-level specification and execution record.
+- A spec MUST NOT silently absorb adjacent stories simply to reduce the number of spec
+  directories. Conversely, do not split one coherent feature into multiple specs without
+  a clear reason.
+
+Store feature specifications under `specs/NNN-short-feature-name/`, using the next
+available sequential three-digit number. Use the next available number after inspecting
+the existing directories; never assume numbering from a branch name.
+
+A feature directory normally contains `spec.md`, `plan.md`, `research.md`,
   `tasks.md` and, where useful, `checklists/`, `contracts/`, `data-model.md` and
   `quickstart.md`. Include only artifacts that add value to that feature.
 - Link the spec from its related user story or epic where appropriate. Do not replace the
