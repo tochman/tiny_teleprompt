@@ -171,26 +171,16 @@ The script file format, import/export behaviour and backup expectations remain o
 
 ## Testing strategy
 
-### Automated tests
+The detailed test layers, proposed tooling, CI approach, manual system-validation matrix and completion evidence are maintained in [TESTING.md](TESTING.md). The architecture must support deterministic tests of core logic without requiring live windows, real user data or broad system permissions.
 
-- Unit tests for ReadingEngine progression, pause/resume, speed changes and boundary conditions.
-- Unit tests for preference validation, defaults, persistence and reset behaviour.
-- Tests for script parsing and file operations once the script format is selected.
-- Tests for command mapping from keyboard shortcuts to reading actions.
+Key architectural requirements:
 
-### Manual macOS validation
-
-Window and system integration must be tested on actual supported macOS versions and hardware. Mocks alone cannot establish correct behaviour for focus, Spaces, full-screen applications, display geometry or privacy permissions.
-
-At minimum, validate:
-
-- The panel stays visible above ordinary application windows.
-- The active application retains keyboard focus.
-- Zoom or Teams remains usable while the widget is visible.
-- The widget can be moved and reset.
-- Behaviour with a full-screen application and multiple Spaces.
-- Behaviour with a built-in camera, a notch where applicable and an external display.
-- Global shortcut registration, conflicts and permission-denied states.
+- ReadingEngine must accept a controllable time source so progression can be tested without real-time sleeps.
+- Script and preference persistence must be isolated so tests can use temporary or in-memory stores.
+- Reading logic must remain independent of NSPanel and view rendering.
+- Shortcut command mapping must be testable independently of global shortcut registration and macOS privacy permissions.
+- Display placement calculations must be testable using controlled display geometry.
+- These seams should be introduced where they provide meaningful testability; do not create abstractions mechanically for every type.
 
 ## Initial technical prototype
 
