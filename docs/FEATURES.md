@@ -1,0 +1,38 @@
+# Tiny Teleprompt — Features
+
+Overview of all epics. Each epic lives in its own file under [features/](features/). Epics are organised by **product capability**, not by release. A release can contain stories from several epics.
+
+| Epic | Topic | Status |
+|------|-------|--------|
+| [EPIC-00](features/epic-00-bug-fixes.md) | Bug fixes and regressions reported during use | Reserved |
+| [EPIC-01](features/epic-01-teleprompter-widget.md) | Teleprompter Widget: position, dimensions, appearance and reading surface | 📋 Planned |
+| [EPIC-02](features/epic-02-script-management.md) | Script Management: enter, open, edit and manage scripts | 📋 Planned |
+| [EPIC-03](features/epic-03-reading-and-scrolling.md) | Reading & Scrolling: automatic scrolling, pace, position and playback controls | 📋 Planned |
+| [EPIC-04](features/epic-04-keyboard-control.md) | Keyboard Control: shortcuts that work while another app is active | 📋 Planned |
+| [EPIC-05](features/epic-05-macos-integration.md) | macOS Integration: floating window behaviour, screen handling and focus | 📋 Planned |
+| [EPIC-06](features/epic-06-settings-and-preferences.md) | Settings & Preferences: personalisation and persistent preferences | 📋 Planned |
+
+## Story numbering
+
+`US-XXYY`: `XX` = epic number, `YY` = story number within the epic.
+
+Status markers: 📋 Planned, 🚧 In progress, ✅ Done. A story is marked done only after its acceptance criteria have been implemented and verified.
+
+## Product principles
+
+- The camera is the visual anchor. The reading surface should sit as close to it as the display layout allows.
+- The widget is aligned to the top edge of the display with no intentional gap.
+- The reading surface is narrow to reduce horizontal eye movement.
+- Reading should not require the teleprompter to take keyboard focus away from the application being used.
+- The default experience should be visually quiet and require minimal interaction while presenting.
+- Voice-following and speech-paced scrolling are future ideas, not part of the initial release scope.
+
+## Scope and decision status
+
+The epics and stories capture the current product direction. Acceptance criteria describe intended observable behaviour; they do not prescribe an implementation framework or technology stack unless explicitly stated.
+
+Items identified as open questions in an epic must be resolved before the affected behaviour is treated as final. Candidate features are not automatically part of the MVP.
+
+## Reserved epic
+
+EPIC-00 is reserved exclusively for bug fixes, regressions and small corrective changes discovered during development or use. New product capabilities must be assigned to a functional epic.
