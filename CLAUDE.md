@@ -20,6 +20,7 @@ Read the relevant documentation before making changes:
 - `docs/FEATURES.md` is the index of product capabilities and epics.
 - `docs/features/` contains user stories and their acceptance criteria.
 - `docs/ARCHITECTURE.md` records technical direction, decision status, rationale and open technical questions.
+- `docs/TESTING.md` defines test layers, testability requirements, proposed tooling, CI and manual macOS validation.
 - This file describes how AI agents are expected to work.
 
 Treat accepted user-story acceptance criteria as the behavioural contract. Treat architecture decisions according to their explicit status:
@@ -45,6 +46,20 @@ Use test-driven development for feature and bug-fix work whenever practical:
 For bug fixes, reproduce the defect with a regression test before fixing it whenever practical.
 
 Tests should cover observable behaviour, edge cases, invalid input and failure paths. Keep automated tests deterministic. Do not make real network calls or depend on a user's personal data in ordinary tests.
+
+Follow the strategy in `docs/TESTING.md`:
+
+- Use unit tests as the primary layer for deterministic core logic; add integration tests for component collaboration and a focused set of UI automation tests for critical user flows.
+- Use real-device macOS validation for focus, window level, Spaces, full-screen behaviour, display geometry, global shortcuts, permissions and interaction with other applications. Do not treat mocks or CI as proof of these behaviours.
+- Keep ReadingEngine independent of UI rendering and use a controllable time source for deterministic progression tests.
+- Isolate persistence so tests use temporary or in-memory data. Never use or alter the user's real scripts or preferences in tests.
+- Test shortcut command mapping separately from global registration; test display calculations with controlled geometry.
+- Use stable accessibility identifiers for UI automation. Do not rely on screen coordinates where accessibility queries are available.
+- Do not impose arbitrary coverage percentages. Prioritise core logic, data integrity, boundary conditions, failure paths and regression coverage.
+- For each story, identify automated and manual verification. Do not mark acceptance criteria complete without evidence.
+- Report the exact commands or Xcode schemes run, results, environment and checks not performed.
+
+The proposed tooling is Swift Testing for unit/integration tests, XCUIAutomation for UI automation, XCTest where useful for performance testing, Xcode test plans for organisation and GitHub Actions on a macOS runner for CI. Confirm compatibility with the actual Xcode project and supported macOS versions before locking versions or commands.
 
 The repository may initially contain documentation but no application project or test tooling. Do not invent build commands, test commands, coverage percentages or project conventions. First inspect the actual project files. Recommend and document tooling when the implementation stage requires it.
 
