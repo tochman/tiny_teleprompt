@@ -81,6 +81,12 @@ Rationale: completion is a claim about verified behaviour, not the amount of cod
 ## Development workflow and quality gates
 
 - Substantial features MUST use the SpecKit workflow documented in `CLAUDE.md`: specify, clarify, plan, tasks, analyze, implement and converge.
+- The unit of specification is a coherent feature, not an entire epic. An epic MAY contain multiple feature specifications.
+- A feature spec normally covers one substantial user story. It MAY cover multiple closely related stories only when they share one user outcome, design, dependencies and implementation/verification scope.
+- Stories that can be delivered independently, have distinct user outcomes or materially different risks MUST have separate specs.
+- Every spec MUST identify its parent epic and the exact story IDs it covers. Each covered story MUST link to its spec. The epic/story backlog remains the canonical product-level requirements source.
+- Before creating a spec, agents MUST check existing specs for overlapping scope. Specs MUST NOT duplicate or silently absorb unrelated stories.
+- Minor tasks and acceptance-criteria adjustments belong in the existing feature task list; routine documentation-only changes and small local corrections may use the documented exception.
 - The project constitution MUST be checked during planning and analysis.
 - Tasks MUST be actionable and verifiable. Test tasks MUST precede the implementation they verify.
 - A task checkbox MUST be checked only after the task has been completed and verified.
@@ -100,4 +106,4 @@ Amendments require the project owner's explicit approval and a Sync Impact Repor
 
 Every feature plan and analysis MUST include a constitution check. A violation MUST be fixed or explicitly raised for the project owner's decision; principles MUST NOT be silently weakened.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 1.1.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
