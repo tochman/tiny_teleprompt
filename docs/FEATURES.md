@@ -17,6 +17,8 @@ Overview of all epics. Each epic lives in its own file under [features/](feature
 
 The current technical direction and its decision status are documented in [ARCHITECTURE.md](ARCHITECTURE.md). It distinguishes confirmed product requirements, proposed implementation choices and open technical questions. Proposed choices are not considered final until validated by a prototype or implementation evidence.
 
+The testing layers, proposed tooling, CI approach and manual macOS validation process are documented in [TESTING.md](TESTING.md).
+
 ## Story numbering
 
 `US-XXYY`: `XX` = epic number, `YY` = story number within the epic.
