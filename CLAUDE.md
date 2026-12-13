@@ -21,6 +21,8 @@ Read the relevant documentation before making changes:
 - `docs/features/` contains user stories and their acceptance criteria.
 - `docs/ARCHITECTURE.md` records technical direction, decision status, rationale and open technical questions.
 - `docs/TESTING.md` defines test layers, testability requirements, proposed tooling, CI and manual macOS validation.
+- `specs/` contains SpecKit feature specifications, plans and task lists.
+- `.specify/memory/constitution.md` contains binding project principles for SpecKit.
 - This file describes how AI agents are expected to work.
 
 Treat accepted user-story acceptance criteria as the behavioural contract. Treat architecture decisions according to their explicit status:
@@ -179,7 +181,95 @@ A feature or bug fix is complete only when:
 
 If a condition is unmet, report it clearly. Do not mark a story or acceptance criterion complete merely because code has been written.
 
-## 11. Repository map
+## 11. Spec-driven development with SpecKit
+
+Tiny Teleprompt uses GitHub SpecKit for substantial feature work, following the same
+spec-driven workflow used in the Captain's Log project. This is the required workflow for
+new product capabilities and changes whose scope, user experience, architecture or acceptance
+criteria need structured analysis.
+
+The project constitution at `.specify/memory/constitution.md` is the project-specific
+governance source for SpecKit. It complements this file and must remain aligned with it.
+The existing epic and user-story documents remain the product-level source of accepted
+requirements; SpecKit documents provide the detailed specification and implementation plan
+for an individual feature.
+
+### Required workflow
+
+For a substantial feature, use the SpecKit stages in this order:
+
+1. **Specify** — create or update a feature specification from the accepted product intent.
+   Describe what the user needs and why, not the implementation. Record assumptions and
+   unresolved decisions explicitly.
+2. **Clarify** — identify ambiguities that materially affect scope, user experience, privacy,
+   data integrity or technical feasibility. Ask focused questions rather than silently
+   deciding product behaviour.
+3. **Plan** — investigate the technical approach, inspect the existing project and document
+   architecture, interfaces, data handling, dependencies, risks and verification strategy.
+   Check the plan against the project constitution.
+4. **Tasks** — produce an ordered, actionable task list. Include tests before implementation
+   tasks in accordance with the test-first workflow. Tasks must be small enough to verify.
+5. **Analyze** — check the spec, plan and tasks for contradictions, missing requirements,
+   ambiguity, dependency issues and constitution violations. Resolve findings before
+   implementation or document a justified exception.
+6. **Implement** — execute the tasks in order using Red–Green–Refactor. Update task checkboxes
+   only after the work has actually been completed and verified.
+7. **Converge** — compare the implementation against the specification, plan, task list and
+   constitution. Append any remaining work as new tasks; never mark incomplete work as done.
+
+Use the corresponding project SpecKit skills/commands when they are available:
+`speckit-specify`, `speckit-clarify`, `speckit-plan`, `speckit-tasks`,
+`speckit-analyze`, `speckit-checklist`, `speckit-implement`,
+`speckit-converge` and `speckit-constitution`.
+Do not imitate a command's success or claim that a stage ran if its skill, script or required
+project configuration is unavailable. Report the missing prerequisite and establish the
+SpecKit project scaffolding before relying on the workflow.
+
+### Spec organisation and relationship to epics
+
+- Store feature specifications under `specs/NNN-short-feature-name/`, using the next
+  available sequential three-digit number.
+- A feature directory normally contains `spec.md`, `plan.md`, `research.md`,
+  `tasks.md` and, where useful, `checklists/`, `contracts/`, `data-model.md` and
+  `quickstart.md`. Include only artifacts that add value to that feature.
+- Link the spec from its related user story or epic where appropriate. Do not replace the
+  established `US-XXYY` identifiers or move the canonical epic/story requirements into
+  the specs directory.
+- The epic and story define the accepted product capability and acceptance criteria.
+  The feature spec expands those requirements into testable functional requirements,
+  user scenarios, edge cases and measurable success criteria.
+- The plan records the selected technical approach and its rationale. Keep provisional
+  decisions visibly provisional and carry unresolved questions forward.
+- The task list is the execution checklist. A task is checked only after implementation
+  and verification, not when work merely starts.
+- After convergence, update the relevant epic/story status and acceptance checkboxes only
+  where evidence supports completion. Keep README, FEATURES and architecture documentation
+  aligned when their content changes.
+
+A small, localised correction or documentation-only change may proceed without a new spec
+when it does not introduce or materially alter product behaviour. Record the rationale in
+the relevant story or change report. Bug fixes remain under EPIC-00 and should use a focused
+regression test; use a spec when the fix has broad scope or unresolved behavioural choices.
+
+### Test and quality rules
+
+- SpecKit does not replace the test strategy in `docs/TESTING.md` or the Red–Green–Refactor
+  workflow in this file.
+- Every user scenario and acceptance criterion must have a verification approach in the
+  plan or task list.
+- Include automated tests for deterministic logic and persistence, UI automation for
+  selected critical flows, and real-device validation for macOS behaviours that cannot
+  be established by mocks.
+- Do not import Captain's Log-specific rules that do not apply to Tiny Teleprompt, including
+  its 85% coverage threshold, JavaScript/Android test stack, journal-specific constraints
+  or device procedures.
+- A constitution violation must be fixed or explicitly raised for the project owner's
+  decision; it must not be silently waived.
+- When the workflow cannot be completed, state exactly which stages ran, which did not,
+  and why. Never report a feature as converged unless the implementation has been checked
+  against its spec, plan and tasks.
+
+## 12. Repository map
 
 The current documented structure is:
 
