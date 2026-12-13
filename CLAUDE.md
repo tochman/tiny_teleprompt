@@ -1,0 +1,176 @@
+# AI agent instructions — Tiny Teleprompt
+
+These instructions apply to AI coding agents working in this repository, including Claude Code. They describe how to work on the project; they do not replace the product requirements.
+
+## 1. Product purpose
+
+Tiny Teleprompt is a native macOS teleprompter intended to help a presenter read a script while maintaining eye contact with the camera.
+
+The central interface is a compact, discreet reading widget positioned against the top edge of the display and horizontally aligned with the camera as closely as the display configuration permits. Its reading area should be narrow to minimise horizontal eye movement.
+
+The initial product is deliberately focused. Do not add accounts, cloud services, a backend, collaboration, speech recognition or speech-paced scrolling unless an accepted requirement explicitly introduces them. Voice-following and speech-paced scrolling are future ideas, not part of the initial release.
+
+Do not describe planned behaviour as implemented. Verify the source code, tests and actual device behaviour before making implementation claims.
+
+## 2. Sources of truth
+
+Read the relevant documentation before making changes:
+
+- `README.md` describes the product and links to project documentation.
+- `docs/FEATURES.md` is the index of product capabilities and epics.
+- `docs/features/` contains user stories and their acceptance criteria.
+- `docs/ARCHITECTURE.md` records technical direction, decision status, rationale and open technical questions.
+- This file describes how AI agents are expected to work.
+
+Treat accepted user-story acceptance criteria as the behavioural contract. Treat architecture decisions according to their explicit status:
+
+- **Confirmed** means an explicit product requirement or decision.
+- **Proposed** means a recommended technical direction that still requires validation.
+- **Open** means unresolved; do not silently decide it.
+
+Do not turn a proposed technology into a final decision merely because it appears in an architecture diagram or a prototype. When implementation evidence changes a proposal, update the architecture documentation and explain the reason.
+
+If requirements conflict, identify the conflict and propose a resolution. Do not invent product requirements. Ask the user when an unresolved choice materially affects user-visible behaviour, privacy, security, data loss, accessibility or distribution.
+
+## 3. Engineering workflow
+
+Use test-driven development for feature and bug-fix work whenever practical:
+
+1. **Red:** write or update a focused test that expresses the expected behaviour and demonstrate that it fails for the intended reason.
+2. **Green:** implement the smallest change that makes the test pass.
+3. **Refactor:** improve the implementation while keeping tests passing.
+4. Run focused tests, then the broader relevant test suite and quality checks.
+5. Report exactly what was tested and what was not.
+
+For bug fixes, reproduce the defect with a regression test before fixing it whenever practical.
+
+Tests should cover observable behaviour, edge cases, invalid input and failure paths. Keep automated tests deterministic. Do not make real network calls or depend on a user's personal data in ordinary tests.
+
+The repository may initially contain documentation but no application project or test tooling. Do not invent build commands, test commands, coverage percentages or project conventions. First inspect the actual project files. Recommend and document tooling when the implementation stage requires it.
+
+## 4. Architecture and platform principles
+
+The current proposed technical direction is:
+
+- Swift for the native macOS application.
+- AppKit for application lifecycle, window management and panel behaviour.
+- An AppKit `NSPanel` as the proposed host for the floating reading widget.
+- SwiftUI hosted inside AppKit for suitable interface content.
+- A reading engine that is independent of window rendering and UI state.
+- Local script and preference storage for the initial release.
+- XCTest for automated tests, subject to the actual project setup.
+
+These are proposals until validated as described in `docs/ARCHITECTURE.md`.
+
+Important constraints:
+
+- The widget must not steal keyboard focus from the application the presenter is using.
+- A floating window level does not prove correct behaviour over every application, full-screen Space or system interface.
+- Test panel activation, visibility, Spaces, full-screen applications, Stage Manager and multiple displays on real supported macOS configurations.
+- Do not assume the camera position can be discovered reliably. Use a documented fallback until detection is proven.
+- Distinguish physical display bounds from the usable area affected by the menu bar and camera housing/notch.
+- Keep reading progression independent of rendering frame rate. Prefer elapsed-time-based progression over fixed per-frame increments.
+- Choose the least-privileged global shortcut mechanism that meets the accepted requirements. Do not monitor unrelated keystrokes or request broad input permissions without a demonstrated need.
+- Never claim a macOS permission, API or window behaviour works without checking current Apple documentation and validating it where practical.
+
+Do not introduce a backend, database, account system, telemetry service or network dependency without an accepted requirement and documented rationale.
+
+## 5. Product behaviour and interaction
+
+The following keyboard actions are part of the intended product behaviour:
+
+| Key | Action |
+|-----|--------|
+| Up | Increase scrolling speed |
+| Down | Decrease scrolling speed |
+| Space | Pause or resume |
+| Left | Move backwards |
+| Right | Move forwards |
+| Home | Return to the beginning |
+| End | Move to the end |
+
+They are intended to work while another application is active. Their implementation mechanism remains an architectural question until evaluated and tested.
+
+Preserve the user's reading position when the widget is moved or resized. Do not add interaction that distracts from the reading experience. Keep editing and configuration controls out of the compact reading presentation unless the requirements specify otherwise.
+
+Do not lock unresolved visual details—such as exact width, height, line count, text alignment, transparency or top-edge relationship—without user approval or documented prototype evidence.
+
+## 6. Privacy, security and local data
+
+The initial product is a local utility. Treat scripts as private user content.
+
+- Do not send script content to external services unless an explicit, accepted requirement authorises it.
+- Do not add analytics, telemetry, crash-report uploads or remote logging without explicit approval and a documented privacy assessment.
+- Never put script content, personal data, credentials or secrets in logs, test output, screenshots, fixtures or issue reports.
+- Use synthetic text in tests and demonstrations.
+- Keep scripts separate from application preferences.
+- Resetting preferences must never delete scripts.
+- Do not silently overwrite or discard user content. Handle file errors and interrupted writes conservatively.
+- Do not commit credentials, signing certificates, provisioning profiles, private keys or local environment files.
+- Do not change macOS privacy permissions or system settings as part of testing without the user's explicit instruction. Restore any setting changed for an approved test.
+
+## 7. Code quality and scope control
+
+- Inspect the existing project structure and follow established conventions before changing code.
+- Prefer small, cohesive components and explicit responsibilities.
+- Keep domain logic separate from UI, platform integration and persistence.
+- Avoid unnecessary abstractions, dependencies and frameworks.
+- Do not perform broad refactors unrelated to the requested story.
+- Do not silently change public interfaces, stored data formats or accepted behaviour.
+- Handle errors explicitly; never swallow failures or report false success.
+- Keep accessibility, keyboard navigation, readable contrast and reduced-motion behaviour in scope when they affect the feature.
+- Update documentation when behaviour, architecture, build instructions or developer workflow changes.
+
+## 8. Working with the user
+
+Work autonomously on routine implementation details that are already determined by the requirements and architecture.
+
+Do not ask the user to decide routine technical details that can be resolved from the repository, current platform documentation and focused experiments.
+
+Ask before proceeding when a decision:
+- changes the product's intended behaviour;
+- introduces a material privacy, security or data-loss risk;
+- requires a permission with meaningful user impact;
+- commits the project to a major dependency or architectural direction not already accepted;
+- is destructive or difficult to reverse.
+
+For substantial work, first provide a short plan identifying the relevant story, files, technical risks and verification approach. Keep the plan concise and then proceed when the requirements are clear.
+
+Never claim to have inspected files, run tests, built the app, used a real device, changed GitHub or verified behaviour unless the action actually succeeded.
+
+## 9. Git and repository workflow
+
+- Check the current branch, working tree and recent history before editing.
+- Never overwrite, discard or reformat unrelated user changes.
+- Keep commits focused and use descriptive commit messages.
+- Do not rewrite published history or force-push.
+- Use a feature branch and pull request for substantive application-code changes unless the user explicitly directs a different workflow.
+- The user has authorised direct commits to `main` for project documentation updates. Keep those changes focused and verify the resulting files on GitHub.
+- Never commit secrets, generated build products or unrelated local files.
+- Before finishing, inspect the diff and confirm that only intended files changed.
+
+## 10. Definition of done
+
+A feature or bug fix is complete only when:
+
+- The implementation matches the relevant story and acceptance criteria.
+- Relevant tests were written and run, using TDD where practical.
+- Relevant error and boundary conditions have been considered.
+- The application builds successfully when a buildable project exists.
+- Platform-dependent behaviour has been tested on a real Mac when mocks cannot establish it.
+- Documentation reflects any changed behaviour or architecture.
+- The diff contains no unrelated changes, secrets or private user content.
+- The final report states what changed, the exact checks run, what was not verified and any remaining limitations.
+
+If a condition is unmet, report it clearly. Do not mark a story or acceptance criterion complete merely because code has been written.
+
+## 11. Repository map
+
+The current documented structure is:
+
+- `README.md`: product overview and documentation entry point.
+- `docs/FEATURES.md`: epic index and product principles.
+- `docs/ARCHITECTURE.md`: technical direction and open decisions.
+- `docs/features/`: user stories and acceptance criteria.
+
+As implementation files are introduced, update this map with verified paths and actual build/test commands. Do not predict a source tree before the project structure has been selected.
