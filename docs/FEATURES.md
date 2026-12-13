@@ -19,6 +19,23 @@ The current technical direction and its decision status are documented in [ARCHI
 
 The testing layers, proposed tooling, CI approach and manual macOS validation process are documented in [TESTING.md](TESTING.md).
 
+## SpecKit feature specifications
+
+Specifications are created per substantial feature, not per epic. An epic may therefore
+have several specifications, each covering one coherent user capability.
+
+A specification normally covers one substantial user story. Closely related stories may
+share one specification only when they have the same user outcome, design, dependencies
+and implementation/verification scope. Independently deliverable stories require separate
+specifications.
+
+Every specification identifies its parent epic and the exact `US-XXYY` story IDs it covers.
+Each covered story links back to the specification. The epic and story files remain the
+canonical product backlog; `specs/` contains the detailed specification, plan and task list.
+
+See [CLAUDE.md](../CLAUDE.md) for the full SpecKit workflow and scope rules, and
+[the project constitution](../.specify/memory/constitution.md) for binding requirements.
+
 ## Story numbering
 
 `US-XXYY`: `XX` = epic number, `YY` = story number within the epic.
