@@ -11,6 +11,11 @@ Overview of all epics. Each epic lives in its own file under [features/](feature
 | [EPIC-04](features/epic-04-keyboard-control.md) | Keyboard Control: shortcuts that work while another app is active | 📋 Planned |
 | [EPIC-05](features/epic-05-macos-integration.md) | macOS Integration: floating window behaviour, screen handling and focus | 📋 Planned |
 | [EPIC-06](features/epic-06-settings-and-preferences.md) | Settings & Preferences: personalisation and persistent preferences | 📋 Planned |
+| [EPIC-07](features/epic-07-technical-foundation.md) | Technical Foundation: native application structure, panel architecture, reading engine, shortcuts, persistence and testing | 📋 Planned |
+
+## Technical architecture
+
+The current technical direction and its decision status are documented in [ARCHITECTURE.md](ARCHITECTURE.md). It distinguishes confirmed product requirements, proposed implementation choices and open technical questions. Proposed choices are not considered final until validated by a prototype or implementation evidence.
 
 ## Story numbering
 
@@ -29,7 +34,7 @@ Status markers: 📋 Planned, 🚧 In progress, ✅ Done. A story is marked done
 
 ## Scope and decision status
 
-The epics and stories capture the current product direction. Acceptance criteria describe intended observable behaviour; they do not prescribe an implementation framework or technology stack unless explicitly stated.
+The epics and stories capture the current product direction. Acceptance criteria describe intended observable behaviour; they do not prescribe an implementation framework or technology stack unless explicitly stated. Technical implementation direction is maintained separately in ARCHITECTURE.md.
 
 Items identified as open questions in an epic must be resolved before the affected behaviour is treated as final. Candidate features are not automatically part of the MVP.
 
