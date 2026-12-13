@@ -19,4 +19,6 @@ The central idea is a compact, discreet reading widget positioned flush against 
 
 EPIC-00 is reserved for bug fixes.
 
+Substantial feature work follows the SpecKit workflow documented in [CLAUDE.md](CLAUDE.md), with project principles in [.specify/memory/constitution.md](.specify/memory/constitution.md) and feature specifications under `specs/`.
+
 The documentation distinguishes confirmed product requirements, proposed technical direction and open questions. Proposed implementation choices are not treated as final until validated by a prototype or implementation evidence.
